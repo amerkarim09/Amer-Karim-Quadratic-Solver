@@ -6,8 +6,8 @@ an inequality. Every answer on the page comes from `lib.js`, the file the test s
 
 Built by **Amer Karim**.
 
-- Live page: https://amerkarim114-hab.github.io/Amer-Karim-Quadratic-Solver/
-- Source: https://github.com/amerkarim114-hab/Amer-Karim-Quadratic-Solver
+- Live page: https://amerkarim09.github.io/Amer-Karim-Quadratic-Solver/
+- Source: https://github.com/amerkarim09/Amer-Karim-Quadratic-Solver
 
 ## Worked examples the tests assert
 
