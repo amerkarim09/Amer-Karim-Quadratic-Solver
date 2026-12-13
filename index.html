@@ -125,7 +125,7 @@ $('btnBuild').onclick = function(){
   var f = QuadLib.fromRoots(r1, r2, a);
   if (!f) { fail($('outBuild'), 'أدخل الجذرين كرقمين.'); return; }
   var back = QuadLib.solve(f.a, f.b, f.c);
-  table($('outBuild'), [['المعادلة', eq(f.a, f.b, f.c) + ' = 0'], ['التحقق: جذراها', back.roots.map(function (x) { return fmt(x); }).join(' , ')], ['القاعدة المستخدمة', 'x² − (المجموع)x + (الحاصل) = 0، مضروبة في a']]);
+  table($('outBuild'), [['المعادلة', eq(f.a, f.b, f.c) + ' = 0'], ['التحقق: جذراها', back.roots.map(function (x) { return fmt(x); }).join(' , ')], ['القاعدة المستخدمة', '<span dir="rtl" style="display:inline-block;direction:rtl;unicode-bidi:isolate">x² − (المجموع)x + (الحاصل) = 0، مضروبة في a</span>']]);
 };
 
 </script>
