@@ -6,9 +6,9 @@
   function fin(x) { return typeof x === 'number' && isFinite(x); }
   function clean(x) { return Math.abs(x) < 1e-12 ? 0 : x; }
   function solve(a, b, c) {
-    if (!fin(a) || !fin(b) || !fin(c)) return { ok: false, reason: 'a, b and c must be numbers.' };
+    if (!fin(a) || !fin(b) || !fin(c)) return { ok: false, reason: 'a و b و c يجب أن تكون أرقامًا.' };
     if (a === 0) {
-      if (b === 0) return { ok: false, reason: c === 0 ? 'Every x works: 0 = 0.' : 'No equation: the constant ' + c + ' is not 0.' };
+      if (b === 0) return { ok: false, reason: c === 0 ? 'كل قيمة لـ x تحقق: 0 = 0.' : 'لا توجد معادلة: الثابت ' + c + ' ليس صفرًا.' };
       return { ok: true, kind: 'linear', roots: [clean(-c / b)], disc: null, type: 'linear' };
     }
     var D = b * b - 4 * a * c;
@@ -53,16 +53,16 @@
     var up = a > 0;
     if (s.type === 'two real roots') {
       var r1 = s.roots[0], r2 = s.roots[1], outside = (up === wantPos);
-      if (outside) return { ok: true, text: 'x ' + (strict ? '< ' : '≤ ') + round(r1, 4) + '  or  x ' + (strict ? '> ' : '≥ ') + round(r2, 4) };
+      if (outside) return { ok: true, text: 'x ' + (strict ? '< ' : '≤ ') + round(r1, 4) + '  أو  x ' + (strict ? '> ' : '≥ ') + round(r2, 4) };
       return { ok: true, text: round(r1, 4) + (strict ? ' < x < ' : ' ≤ x ≤ ') + round(r2, 4) };
     }
     if (s.type === 'one repeated real root') {
       var rr = round(s.roots[0], 4);
-      if (up === wantPos) return { ok: true, text: strict ? 'all x except x = ' + rr : 'all real x' };
-      return { ok: true, text: strict ? 'no real x' : 'x = ' + rr };
+      if (up === wantPos) return { ok: true, text: strict ? 'كل الأعداد الحقيقية ما عدا x = ' + rr : 'كل الأعداد الحقيقية' };
+      return { ok: true, text: strict ? 'لا يوجد عدد حقيقي يحقق' : 'x = ' + rr };
     }
     // complex roots: sign is that of a everywhere
-    return { ok: true, text: (up === wantPos) ? 'all real x' : 'no real x' };
+    return { ok: true, text: (up === wantPos) ? 'كل الأعداد الحقيقية' : 'لا يوجد عدد حقيقي يحقق' };
   }
   function evalAt(a, b, c, x) { return a * x * x + b * x + c; }
   // equation from two real roots (monic, or scaled by a)

@@ -72,24 +72,24 @@ test("factor form", () => {
 });
 
 test("inequalities with two roots", () => {
-  assert.match(Q.inequality(1, -5, 6, ">").text, /x < 2.*or.*x > 3/);
+  assert.match(Q.inequality(1, -5, 6, ">").text, /x < 2.*أو.*x > 3/);
   assert.match(Q.inequality(1, -5, 6, "<").text, /2 < x < 3/);
-  assert.match(Q.inequality(1, -5, 6, ">=").text, /x ≤ 2.*or.*x ≥ 3/);
+  assert.match(Q.inequality(1, -5, 6, ">=").text, /x ≤ 2.*أو.*x ≥ 3/);
   assert.match(Q.inequality(1, -5, 6, "<=").text, /2 ≤ x ≤ 3/);
 });
 
 test("inequalities with a negative leading coefficient flip the regions", () => {
   assert.match(Q.inequality(-1, 5, -6, ">").text, /2 < x < 3/);
-  assert.match(Q.inequality(-1, 5, -6, "<").text, /x < 2.*or.*x > 3/);
+  assert.match(Q.inequality(-1, 5, -6, "<").text, /x < 2.*أو.*x > 3/);
 });
 
 test("inequalities with no real roots and with a repeated root", () => {
-  assert.equal(Q.inequality(1, 0, 1, ">").text, "all real x");
-  assert.equal(Q.inequality(1, 0, 1, "<").text, "no real x");
-  assert.equal(Q.inequality(-1, 0, -1, ">").text, "no real x");
-  assert.equal(Q.inequality(1, 0, 0, ">").text, "all x except x = 0");
-  assert.equal(Q.inequality(1, 0, 0, ">=").text, "all real x");
-  assert.equal(Q.inequality(1, 0, 0, "<").text, "no real x");
+  assert.equal(Q.inequality(1, 0, 1, ">").text, "كل الأعداد الحقيقية");
+  assert.equal(Q.inequality(1, 0, 1, "<").text, "لا يوجد عدد حقيقي يحقق");
+  assert.equal(Q.inequality(-1, 0, -1, ">").text, "لا يوجد عدد حقيقي يحقق");
+  assert.equal(Q.inequality(1, 0, 0, ">").text, "كل الأعداد الحقيقية ما عدا x = 0");
+  assert.equal(Q.inequality(1, 0, 0, ">=").text, "كل الأعداد الحقيقية");
+  assert.equal(Q.inequality(1, 0, 0, "<").text, "لا يوجد عدد حقيقي يحقق");
   assert.equal(Q.inequality(1, 0, 0, "<=").text, "x = 0");
 });
 

@@ -4,6 +4,10 @@ Quadratic equations and inequalities for Thanawiya algebra: roots (real, repeate
 discriminant, the vertex, the sum and product of the roots, the factor form, and the solution set of
 an inequality. Every answer on the page comes from `lib.js`, the file the test suite runs.
 
+
+The page is Arabic throughout: heading, labels, hints, card captions and every refusal message, and the
+solution sets print in Arabic (أو, كل الأعداد الحقيقية). Only the algebra stays Latin, inside left-to-right spans.
+
 Built by **Amer Karim**.
 
 - Live page: https://amerkarim09.github.io/Amer-Karim-Quadratic-Solver/
